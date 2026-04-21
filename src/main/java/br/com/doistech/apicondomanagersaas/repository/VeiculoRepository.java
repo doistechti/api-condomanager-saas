@@ -10,6 +10,7 @@ public interface VeiculoRepository extends JpaRepository<Veiculo, Long> {
     List<Veiculo> findAllByCondominioId(Long condominioId);
     List<Veiculo> findAllByPessoaIdAndCondominioId(Long pessoaId, Long condominioId);
     List<Veiculo> findAllByCondominioIdAndPessoaIdIn(Long condominioId, List<Long> pessoaIds);
+    List<Veiculo> findAllByPessoaIdIn(List<Long> pessoaIds);
     Optional<Veiculo> findByIdAndCondominioId(Long id, Long condominioId);
 
     long countByCondominioId(Long condominioId);

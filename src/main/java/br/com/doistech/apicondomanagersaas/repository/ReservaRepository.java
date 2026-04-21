@@ -10,6 +10,7 @@ import java.util.Optional;
 
 public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     List<Reserva> findAllByCondominioId(Long condominioId);
+    List<Reserva> findAllByVinculoIdIn(List<Long> vinculoIds);
     Optional<Reserva> findByIdAndCondominioId(Long id, Long condominioId);
 
     List<Reserva> findAllByEspacoIdAndCondominioIdAndDataReserva(Long espacoId, Long condominioId, LocalDate dataReserva);

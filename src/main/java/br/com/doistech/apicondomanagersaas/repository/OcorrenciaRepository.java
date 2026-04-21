@@ -9,6 +9,8 @@ import java.util.Optional;
 public interface OcorrenciaRepository extends JpaRepository<Ocorrencia, Long> {
 
     List<Ocorrencia> findAllByCondominioIdOrderByUpdatedAtDesc(Long condominioId);
+    List<Ocorrencia> findAllByMoradorVinculoIdIn(List<Long> vinculoIds);
+    List<Ocorrencia> findAllByUnidadeIdIn(List<Long> unidadeIds);
 
     List<Ocorrencia> findAllByCondominioIdAndMoradorVinculoUsuarioIdOrderByUpdatedAtDesc(Long condominioId, Long usuarioId);
 

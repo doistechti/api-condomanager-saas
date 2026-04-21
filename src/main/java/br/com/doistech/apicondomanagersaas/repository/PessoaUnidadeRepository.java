@@ -8,6 +8,10 @@ import java.util.Optional;
 
 public interface PessoaUnidadeRepository extends JpaRepository<PessoaUnidade, Long> {
 
+    List<PessoaUnidade> findAllByCondominioId(Long condominioId);
+
+    List<PessoaUnidade> findAllByUnidadeIdIn(List<Long> unidadeIds);
+
     List<PessoaUnidade> findAllByCondominioIdAndAtivoTrue(Long condominioId);
 
     List<PessoaUnidade> findAllByCondominioIdAndAtivoTrueAndUsuarioIsNotNull(Long condominioId);

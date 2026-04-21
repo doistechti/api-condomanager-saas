@@ -10,5 +10,6 @@ public interface PetRepository extends JpaRepository<Pet, Long> {
     List<Pet> findAllByCondominioId(Long condominioId);
     List<Pet> findAllByCondominioIdAndUnidadeId(Long condominioId, Long unidadeId);
     List<Pet> findAllByCondominioIdAndUnidadeIdIn(Long condominioId, List<Long> unidadeIds);
+    List<Pet> findAllByUnidadeIdIn(List<Long> unidadeIds);
     Optional<Pet> findByIdAndCondominioId(Long id, Long condominioId);
 }

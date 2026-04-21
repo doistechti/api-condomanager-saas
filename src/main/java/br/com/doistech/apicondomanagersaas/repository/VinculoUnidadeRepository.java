@@ -8,6 +8,7 @@ import java.util.Optional;
 
 public interface VinculoUnidadeRepository extends JpaRepository<VinculoUnidade, Long> {
     List<VinculoUnidade> findAllByCondominioId(Long condominioId);
+    List<VinculoUnidade> findAllByUnidadeIdIn(List<Long> unidadeIds);
     List<VinculoUnidade> findAllByUnidadeIdAndCondominioId(Long unidadeId, Long condominioId);
     Optional<VinculoUnidade> findByIdAndCondominioId(Long id, Long condominioId);
 

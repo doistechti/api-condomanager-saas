@@ -1,13 +1,16 @@
 package br.com.doistech.apicondomanagersaas.controller;
 
 import br.com.doistech.apicondomanagersaas.dto.condominio.CondominioCreateRequest;
+import br.com.doistech.apicondomanagersaas.dto.condominio.CondominioNormalizationResponse;
 import br.com.doistech.apicondomanagersaas.dto.condominio.CondominioResponse;
 import br.com.doistech.apicondomanagersaas.dto.condominio.CondominioUpdateRequest;
 import br.com.doistech.apicondomanagersaas.dto.auth.CondominioAdminInviteResponse;
+import br.com.doistech.apicondomanagersaas.service.CondominioNormalizationService;
 import br.com.doistech.apicondomanagersaas.service.CondominioService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,6 +21,7 @@ import java.util.List;
 public class CondominioController {
 
     private final CondominioService service;
+    private final CondominioNormalizationService normalizationService;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -49,5 +53,14 @@ public class CondominioController {
     @PostMapping("/{id}/convite-admin")
     public CondominioAdminInviteResponse resendAdminInvite(@PathVariable Long id) {
         return service.resendAdminInvite(id);
+    }
+
+    @PostMapping("/{id}/normalize")
+    @PreAuthorize("hasRole('ADMIN_SAAS')")
+    public CondominioNormalizationResponse normalize(
+            @PathVariable Long id,
+            @RequestParam(defaultValue = "true") boolean dryRun
+    ) {
+        return normalizationService.normalizeByCondominio(id, dryRun);
     }
 }
