@@ -11,23 +11,28 @@ import java.util.Map;
 @RestController
 public class HealthController {
 
-    @GetMapping("/")
-    public ResponseEntity<Map<String, Object>> root() {
+    private ResponseEntity<Map<String, Object>> upResponse() {
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("status", "UP");
         response.put("service", "api-condomanager-saas");
+        response.put("message", "Servico em pe");
         response.put("timestamp", OffsetDateTime.now().toString());
 
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/")
+    public ResponseEntity<Map<String, Object>> root() {
+        return upResponse();
+    }
+
     @GetMapping("/health")
     public ResponseEntity<Map<String, Object>> health() {
-        Map<String, Object> response = new LinkedHashMap<>();
-        response.put("status", "UP");
-        response.put("service", "api-condomanager-saas");
-        response.put("timestamp", OffsetDateTime.now().toString());
+        return upResponse();
+    }
 
-        return ResponseEntity.ok(response);
+    @GetMapping("/api/v1/health")
+    public ResponseEntity<Map<String, Object>> apiHealth() {
+        return upResponse();
     }
 }
