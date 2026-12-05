@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Variaveis de ambiente (nao versionar)
+.env
+.env.*
+!.env.example
+!.env.*.example
